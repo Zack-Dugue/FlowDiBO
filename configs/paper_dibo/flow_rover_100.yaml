@@ -1,0 +1,22 @@
+method: seq_fm
+device: cuda
+threads: 4
+task:
+  name: rover
+  dim: 100
+  protocol: dibo
+budget:
+  initial: 100
+  additional: 1900
+  batch: 50
+archive:
+  buffer_size: 300
+  policy: top
+prior:
+  family: cfm
+  update: fixed
+particles:
+  count: 2048
+  prior_proposal_count: 8192
+selection:
+  proposal_count: 256

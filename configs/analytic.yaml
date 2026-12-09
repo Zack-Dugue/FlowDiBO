@@ -1,0 +1,20 @@
+device: cpu
+threads: 1
+flow:
+  width: 64
+  layers: 2
+  time_frequencies: 8
+  lr: 0.001
+  steps: 12
+  integrator: heun
+  updates_initial: 350
+  updates_per_round: 250
+  batch_size: 128
+particles:
+  count: 2048
+  prior_proposal_count: 8192
+  adaptive_tempering: false
+  fixed_bridges: 4
+  max_bridges: 16
+  mh_steps: 2
+  transport_updates: 30

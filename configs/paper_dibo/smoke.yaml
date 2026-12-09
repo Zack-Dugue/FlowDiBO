@@ -1,0 +1,14 @@
+task: Ackley
+dim: 2
+n_init: 8
+max_evals: 12
+batch_size: 2
+train_batch_size: 8
+num_proxy_epochs: 1
+num_prior_epochs: 1
+num_posterior_epochs: 1
+diffusion_steps: 4
+proxy_hidden_dim: 16
+num_ensembles: 2
+num_proposals: 2
+local_search_epochs: 1

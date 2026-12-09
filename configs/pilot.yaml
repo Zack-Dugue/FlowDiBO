@@ -1,0 +1,44 @@
+seed: 0
+method: seq_fm
+device: cuda
+threads: 4
+task:
+  name: rastrigin
+  dim: 20
+  shift_seed: 17
+budget:
+  initial: 100
+  additional: 200
+  batch: 10
+archive:
+  buffer_size: 512
+surrogate:
+  members: 5
+  width: 256
+  layers: 3
+  updates_initial: 150
+  updates_per_round: 75
+  batch_size: 256
+acquisition:
+  name: ucb
+  gamma: 1.0
+  beta: 1.0
+prior:
+  family: cfm
+  update: fixed
+  training_updates: 150
+  broad_mixture: 0.1
+flow:
+  width: 256
+  layers: 4
+  steps: 8
+  integrator: heun
+  updates_initial: 150
+  updates_per_round: 75
+  batch_size: 256
+particles:
+  count: 2048
+  prior_proposal_count: 8192
+selection:
+  proposal_count: 256
+  name: top_ucb

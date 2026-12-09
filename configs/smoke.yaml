@@ -1,0 +1,43 @@
+seed: 0
+method: seq_fm
+device: cpu
+threads: 1
+task:
+  name: rastrigin
+  dim: 2
+  shift_seed: 17
+budget:
+  initial: 32
+  additional: 12
+  batch: 4
+archive:
+  buffer_size: 128
+surrogate:
+  members: 3
+  width: 32
+  layers: 2
+  updates_initial: 12
+  updates_per_round: 8
+  batch_size: 32
+prior:
+  family: cfm
+  update: fixed
+  training_updates: 12
+flow:
+  width: 32
+  layers: 2
+  time_frequencies: 8
+  updates_initial: 12
+  updates_per_round: 8
+  batch_size: 32
+  steps: 4
+particles:
+  count: 64
+  prior_proposal_count: 128
+  max_bridges: 8
+  mh_steps: 1
+  transport_updates: 6
+selection:
+  proposal_count: 24
+logging:
+  save_particles: true

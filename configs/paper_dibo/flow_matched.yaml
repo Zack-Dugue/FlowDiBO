@@ -1,0 +1,22 @@
+method: seq_fm
+device: cuda
+threads: 4
+task:
+  name: ackley
+  dim: 200
+  protocol: dibo
+budget:
+  initial: 200
+  additional: 9800
+  batch: 100
+archive:
+  buffer_size: 500
+  policy: top
+prior:
+  family: cfm
+  update: fixed
+particles:
+  count: 4096
+  prior_proposal_count: 8192
+selection:
+  proposal_count: 512

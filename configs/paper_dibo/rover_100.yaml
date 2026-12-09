@@ -1,0 +1,7 @@
+task: RoverPlanning
+dim: 100
+n_init: 100
+max_evals: 2000
+batch_size: 50
+buffer_size: 300
+local_search_epochs: 30

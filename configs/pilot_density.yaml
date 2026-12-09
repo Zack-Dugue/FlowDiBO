@@ -1,0 +1,28 @@
+seed: 0
+method: seq_transport_smc
+device: cuda
+threads: 4
+task:
+  name: rastrigin
+  dim: 20
+  shift_seed: 17
+budget:
+  initial: 100
+  additional: 200
+  batch: 10
+prior:
+  family: realnvp
+  update: adaptive
+  warm_start: true
+  training_updates: 100
+  broad_mixture: 0.1
+particles:
+  count: 2048
+  prior_proposal_count: 8192
+  adaptive_tempering: true
+  max_bridges: 12
+  mh_steps: 2
+  transport_updates: 16
+selection:
+  proposal_count: 256
+  name: top_ucb

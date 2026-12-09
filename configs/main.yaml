@@ -1,0 +1,31 @@
+seed: 0
+method: seq_fm
+device: cuda
+threads: 4
+task:
+  name: rosenbrock
+  dim: 200
+  shift_seed: 17
+  rotate: true
+budget:
+  initial: 200
+  additional: 1000
+  batch: 20
+archive:
+  buffer_size: 1024
+  policy: elite_replay
+prior:
+  family: cfm
+  update: fixed
+  training_updates: 200
+flow:
+  width: 256
+  layers: 4
+  steps: 8
+  updates_initial: 200
+  updates_per_round: 100
+particles:
+  count: 4096
+  prior_proposal_count: 8192
+selection:
+  proposal_count: 512

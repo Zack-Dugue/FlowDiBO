@@ -1,0 +1,40 @@
+seed: 0
+method: seq_fm
+device: cpu
+threads: 1
+task:
+  name: rastrigin
+  dim: 20
+  shift_seed: 17
+budget:
+  initial: 48
+  additional: 32
+  batch: 8
+surrogate:
+  members: 3
+  width: 48
+  layers: 2
+  updates_initial: 30
+  updates_per_round: 16
+  batch_size: 48
+prior:
+  family: realnvp
+  update: fixed
+  training_updates: 30
+  coupling_layers: 4
+flow:
+  width: 48
+  layers: 2
+  time_frequencies: 8
+  steps: 6
+  updates_initial: 32
+  updates_per_round: 20
+  batch_size: 48
+particles:
+  count: 192
+  prior_proposal_count: 768
+  mh_steps: 2
+  max_bridges: 12
+  transport_updates: 8
+selection:
+  proposal_count: 64

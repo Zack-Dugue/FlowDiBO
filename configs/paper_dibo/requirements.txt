@@ -1,0 +1,12 @@
+# Use a separate environment and install the chosen torch==2.7.1 wheel first.
+# Exact synthetic and Rover code is loaded from the pinned upstream checkout.
+numpy==2.3.5
+scipy==1.17.0
+botorch==0.15.1
+torchdiffeq==0.2.5
+gym==0.26.2
+wandb==0.21.4
+celer==0.7.4
+libsvmdata==0.5
+tqdm==4.70.1
+sparse-ho @ git+https://github.com/QB3/sparse-ho.git@a97929dff3b7a40211c224f9cc53328ebf545a82
